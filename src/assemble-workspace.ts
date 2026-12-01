@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
  * Bootstrap deliberately knows nothing about the root files' contents — not
  * the vendor version pins (tinycld/core/package-versions.json) and not the
  * file formats. A vendor bump or format change is a tinycld commit, never a
- * bootstrap release. Node >=24 (our engines floor) executes the TypeScript
+ * bootstrap release. Node >=26 (our engines floor) executes the TypeScript
  * directly via native type stripping; the script is self-contained by
  * contract, so no install has to have happened yet.
  */

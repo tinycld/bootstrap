@@ -121,7 +121,7 @@ describe('copyTemplate — full preset', () => {
         expect(yml).toContain('npx @tinycld/bootstrap@latest --assemble-only')
         // Node is pinned BEFORE the assemble step (bootstrap needs >=24); the
         // workspace-pinned version takes over after.
-        expect(yml).toContain("node-version: '24'")
+        expect(yml).toContain("node-version: '26'")
         expect(yml).toContain('node-version-file: ws/.node-version')
         // The old workspace meta-repo clone is gone — bootstrap is the source
         // of the root coordination files now.
