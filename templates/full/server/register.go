@@ -1,7 +1,7 @@
 package {{PKG_CAMEL}}
 
 import (
-	"github.com/pocketbase/pocketbase"
+	"ganigeorgiev.com/pocketbase/pocketbase"
 )
 
 // Register wires server-side hooks for the {{PKG_NAME}} package. Core's
