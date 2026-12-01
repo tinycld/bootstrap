@@ -9,7 +9,7 @@ Modeled after [`create-vite`](https://github.com/vitejs/vite/tree/main/packages/
 
 ## Requirements
 
-- **[npm](https://docs.npmjs.com/)** on Node ≥ 24 (the package's `engines.node` is `>=24`; older Node may work but is unsupported).
+- **[npm](https://docs.npmjs.com/)** on Node ≥ 26 (the package's `engines.node` is `>=26`; older Node may work but is unsupported).
 - `git` (always) and `gh` (only for the suggested "initial push" next-step) on `$PATH`.
 
 The two modes are independent — scaffold mode does not require a pre-existing workspace, and assemble mode does not require a scaffolded package. They compose: a common flow is `--assemble-only` once to set up `~/code/tinycld/`, then `--new <slug>` from inside that workspace to add a feature.
