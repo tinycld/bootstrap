@@ -1,10 +1,13 @@
 import * as fs from 'node:fs'
 import * as path from 'node:path'
 
-// New flat layout: every package (core, app, features) is a direct member dir
-// under the workspace root. core is the member whose package.json name is
-// "@tinycld/core" (it has no manifest.ts). Feature members are dirs with a
-// manifest.ts. Members without a manifest.ts are excluded (this includes the app shell).
+// Feature members are dirs with a package.json and a manifest.ts, either
+// directly under the workspace root or one level down inside a dir that is not
+// itself a member (`<parent>/ui`). core is the member whose package.json name
+// is "@tinycld/core" (it has no manifest.ts); it is nested inside the app
+// shell at `tinycld/core/`, so it is looked up there when the top-level scan
+// does not find it. Members without a manifest.ts are excluded (this includes
+// the app shell).
 //
 // TINYCLD_WS_ROOT overrides the workspace root for tests that scan a fake tree.
 // It is resolved at call time (not module load) so that tests can set it in
@@ -50,11 +53,11 @@ export function getPackages(): string[] {
         }
 
         // A member may also be nested one level down, inside a dir that is not
-        // itself a member — hosting/ui is the case: hosting/ ships Go only and
-        // stays out of the workspace, but its client surface has to be a
-        // package the generator sees, and keeping it there keeps it in the
-        // hosting repo. One level only: deep enough for this shape, shallow
-        // enough not to walk the tree.
+        // itself a member — a `<parent>/ui` whose parent ships Go only and
+        // stays out of the workspace, but whose client surface has to be a
+        // package the generator sees, while it stays in the parent's repo.
+        // One level only: deep enough for this shape, shallow enough not to
+        // walk the tree.
         for (const entry of fs.readdirSync(wsRoot)) {
             const parent = path.join(wsRoot, entry)
             if (entry === 'node_modules' || entry.startsWith('.')) continue
